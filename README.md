@@ -1,10 +1,11 @@
-# CleanYourTV for Samsung Tizen
+# Tizen Privacy Kit
 
-A Samsung (Tizen OS) companion to [CleanYourTV](https://github.com/Gathin23/cleanyourtv), which cleans up Android /
-Google TVs. Tizen cannot run that recipe: retail Samsung TVs have no ADB and no shell, so preinstalled apps cannot be
-disabled, and no third-party app can take over the Home button
-([upstream Tizen notes](https://github.com/Gathin23/cleanyourtv/blob/main/docs/devices/samsung-tizen.md), four TVs
-from 2018 to 2024). This repo does the parts that Tizen does allow:
+Cut ads and viewing-data tracking on a Samsung (Tizen OS) TV. Retail Samsung TVs have no ADB and no shell, so
+preinstalled apps cannot be disabled the way they can on Android TV
+([Tizen notes](https://github.com/Gathin23/cleanyourtv/blob/main/docs/devices/samsung-tizen.md) from the
+[CleanYourTV](https://github.com/Gathin23/cleanyourtv) project, which inspired this one; not affiliated).
+If you mainly want a replacement home screen, try [AeroTizen](https://github.com/helalaou/AeroTizen) first: it can
+also bring the Home button back to its launcher, which this one cannot. This repo does the parts that Tizen does allow:
 
 | Part | What it does | Needs |
 |---|---|---|

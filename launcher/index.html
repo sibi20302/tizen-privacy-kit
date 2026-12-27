@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>CleanHome</title>
+<style>
+  :root { --bg: #0b0c10; --fg: #f4f5f7; --dim: rgba(244, 245, 247, .55); --tile: rgba(255, 255, 255, .07); --accent: #7c8cff; --glow: #2a2f45; }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--fg);
+    font-family: 'SamsungOne', 'TizenSans', 'Helvetica Neue', Arial, sans-serif; }
+  #glow { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: .6;
+    background: radial-gradient(ellipse 60% 55% at 22% 38%, var(--glow), transparent 75%); transition: opacity .4s; }
+  #page { position: absolute; left: 0; top: 0; width: 1920px; transition: transform .35s ease; }
+  #top { display: flex; justify-content: space-between; align-items: flex-start; padding: 56px 96px 0; height: 200px; box-sizing: border-box; }
+  #greet, #date { font-size: 28px; color: var(--dim); }
+  #time { font-size: 76px; font-weight: 300; line-height: 1.1; }
+  #bar { display: flex; }
+  .btn { margin-left: 20px; padding: 16px 32px; border-radius: 40px; font-size: 26px; background: var(--tile); transition: transform .2s, background .2s; }
+  .btn.focused { background: var(--fg); color: var(--bg); transform: scale(1.06); }
+  #title { padding: 0 96px; height: 380px; box-sizing: border-box; display: flex; align-items: flex-end; padding-bottom: 40px;
+    font-size: 104px; font-weight: 600; letter-spacing: -1px; white-space: nowrap; overflow: hidden; }
+  .row { display: flex; flex-wrap: wrap; padding: 0 84px; }
+  .tile { position: relative; margin: 12px; border-radius: 22px; background: var(--tile); box-sizing: border-box;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; transition: transform .2s, box-shadow .2s; }
+  .tile img, .tile .letter { width: 42%; max-height: 62%; object-fit: contain; }
+  .tile .letter { font-size: 64px; font-weight: 600; text-align: center; }
+  .tile .label { margin-top: 10px; font-size: 22px; color: var(--dim); max-width: 90%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dock .tile { width: 404px; height: 240px; }
+  .dock .tile .label { display: none; }
+  .tile.focused { transform: scale(1.08); box-shadow: 0 0 0 5px var(--fg), 0 24px 60px rgba(0, 0, 0, .6); z-index: 1; }
+  .tile.moving { box-shadow: 0 0 0 5px var(--accent), 0 24px 60px rgba(0, 0, 0, .6); transform: scale(1.12); }
+  #gridhead { padding: 64px 96px 8px; font-size: 30px; color: var(--dim); }
+  #menu { display: none; position: absolute; right: 0; top: 0; width: 680px; height: 1080px; box-sizing: border-box; padding: 96px 56px;
+    background: rgba(18, 20, 26, .97); box-shadow: -30px 0 80px rgba(0, 0, 0, .6); }
+  body.menu #menu { display: block; }
+  #menu h2 { margin: 0 0 36px; font-size: 44px; font-weight: 600; }
+  #menu .item { padding: 22px 28px; border-radius: 16px; font-size: 30px; }
+  #menu .item.focused { background: var(--fg); color: var(--bg); }
+  #toast { position: absolute; left: 50%; bottom: 60px; transform: translateX(-50%); padding: 18px 36px; border-radius: 40px;
+    background: rgba(0, 0, 0, .85); font-size: 26px; opacity: 0; transition: opacity .3s; }
+  #toast.on { opacity: 1; }
+  #hint { margin-top: 28px; text-align: right; font-size: 22px; color: var(--dim); }
+  body.noanim * { transition: none !important; }
+  body.tv { background: transparent; }
+  body.tv #page, body.tv #glow, body.tv #menu { visibility: hidden; }
+</style>
+</head>
+<body>
+<div id="glow"></div>
+<div id="page">
+  <div id="top">
+    <div><div id="greet"></div><div id="time"></div><div id="date"></div></div>
+    <div><div id="bar"></div><div id="hint">Hold OK or press Red for app options</div></div>
+  </div>
+  <div id="title"></div>
+  <div id="dock" class="row dock"></div>
+  <div id="gridhead">All apps</div>
+  <div id="grid" class="row"></div>
+</div>
+<div id="menu"></div>
+<div id="toast"></div>
+<script>if (!window.tizen) document.write('<script src="dev-mock.js"><\/script>');</script>
+<script src="app.js"></script>
+</body>
+</html>

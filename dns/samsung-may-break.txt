@@ -1,0 +1,31 @@
+# Samsung Tizen TV: wider telemetry and service endpoints. These CAN break things; add one at a time.
+# Reported breakage (community reports, not verified here):
+#   lcprd1.samsungcloudsolution.net  app store / Smart Hub content stops loading
+#   time.samsungcloudsolution.com    clock sync; some app sign-ins (Plex reported) fail
+#   samsungotn.net                   firmware updates stop arriving (security fixes too)
+#   samsungcloudsolution.com/.net    many Smart Hub services sit under these
+# After each addition: open the app store, two streaming apps, check the clock, and look for an update.
+samsungrm.net
+www.samsungrm.net
+samsungqbe.com
+gpm.samsungqbe.com
+osb.samsungqbe.com
+osb-apps-v2.samsungqbe.com
+osb-eusvc.samsungqbe.com
+osb-ussvc.samsungqbe.com
+osb-krsvc.samsungqbe.com
+samsungelectronics.com
+cpu.samsungelectronics.com
+api-hub.samsungyosemite.com
+us-api.samsungyosemite.com
+musicid.samsungcloudsolution.com
+notice.samsungcloudsolution.com
+noticecdn.samsungcloudsolution.com
+noticefile.samsungcloudsolution.com
+gamespromotion.samsungcloudsolution.com
+samsungcloudsolution.com
+samsungcloudsolution.net
+lcprd1.samsungcloudsolution.net
+time.samsungcloudsolution.com
+samsungotn.net
+www.samsungotn.net

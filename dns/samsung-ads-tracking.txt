@@ -1,0 +1,21 @@
+# Samsung Tizen TV: advertising and viewing-data (ACR) endpoints. Start here.
+# Lower risk: these serve ads and collect what is on screen; no app or update path is known to depend on them.
+# Source: community Pi-hole lists (Perflyst/PiHoleBlocklist SmartTV.txt and the Samsung Smart-TV gists),
+# 2019-2025. Not verified on a TV by this project. Samsung changes hostnames; recheck your DNS log.
+# Format: one hostname per line. Pi-hole/AdGuard Home/NextDNS accept it as-is; for a hosts file prefix 0.0.0.0.
+# Plain-hostname lists in Pi-hole match exactly, so subdomains are listed one by one.
+samsungads.com
+ads.samsungads.com
+config.samsungads.com
+events.samsungads.com
+samsungadhub.com
+ad.samsungadhub.com
+rd.samsungadhub.com
+samsungacr.com
+log-1.samsungacr.com
+log-2.samsungacr.com
+log-3.samsungacr.com
+log-ingestion.samsungacr.com
+log-ingestion-eu.samsungacr.com
+acr0.samsungcloudsolution.com
+prderrordumphsm.samsungcloudsolution.com

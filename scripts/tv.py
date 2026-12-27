@@ -15,14 +15,14 @@ after a firmware update or factory reset.
   python3 scripts/tv.py launch 192.168.1.50 3201907018807   # appId from `apps`
   python3 scripts/tv.py selftest
 
-The pairing token goes to the macOS Keychain (service cleanyourtv-tizen-token, account = TV IP);
-on other systems to ~/.config/cleanyourtv-tizen/tokens.json (mode 600). It is never printed.
+The pairing token goes to the macOS Keychain (service tizen-privacy-kit-token, account = TV IP);
+on other systems to ~/.config/tizen-privacy-kit/tokens.json (mode 600). It is never printed.
 """
 import argparse, base64, io, json, os, re, socket, ssl, struct, subprocess, sys, time, urllib.parse, urllib.request
 
-NAME = 'CleanYourTV'
-SERVICE = 'cleanyourtv-tizen-token'
-TOKEN_FILE = os.path.expanduser('~/.config/cleanyourtv-tizen/tokens.json')
+NAME = 'TizenPrivacyKit'
+SERVICE = 'tizen-privacy-kit-token'
+TOKEN_FILE = os.path.expanduser('~/.config/tizen-privacy-kit/tokens.json')
 INFO_FIELDS = ['modelName', 'model', 'OS', 'firmwareVersion', 'developerMode', 'TokenAuthSupport', 'PowerState',
                'networkType', 'resolution', 'VoiceSupport']  # no MACs, DUID, IP or TV name: safe to paste in an issue
 
